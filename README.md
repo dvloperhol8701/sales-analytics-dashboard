@@ -19,7 +19,7 @@ This project analyzes sales and profitability data to identify business performa
 ## Tools & Technologies
 - SQL: [Add SQL database/tool used]
 - Dashboard: [Add dashboard tool]
-- Dataset: [Add dataset name or source]
+- Dataset: sales_data.xlsx
 
 ## Project Files
 - `data/` — Dataset used for analysis.
