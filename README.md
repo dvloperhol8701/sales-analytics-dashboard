@@ -1,40 +1,88 @@
 # Sales Analytics Dashboard
 
 ## Project Overview
-This project analyzes sales and profitability data to identify business performance trends across product categories, regions, and individual products.
 
-## Objectives
-- Compare sales performance across product categories.
-- Evaluate profitability and identify loss-making categories.
-- Analyze sales and profit across geographical regions.
-- Identify individual products generating negative profit.
-- Present business insights through a sales analytics dashboard.
+The Sales Analytics Dashboard uses SQL to analyze sales performance and profitability across product categories, geographical regions, and individual products. The project identifies top-performing categories and regions, highlights the most and least profitable products, and examines loss-making products to support data-driven business decisions.
 
-## Key Findings
-1. **Technology** recorded the highest sales among the three product categories.
-2. **Furniture** generated negative total profit.
-3. **West** was the highest-performing region in both sales and profit.
-4. Some individual products generated negative profit, highlighting opportunities for improvement.
+## Dataset
+
+The project uses a sales dataset containing **10,194 records** and **21 columns**, including order dates, customer details, shipping information, product categories, sales, quantity, discount, and profit.
+
+The dataset also includes supporting `people` and `returns` tables. The analysis in this project primarily uses the `orders` table.
 
 ## Tools & Technologies
-- SQL: [Add SQL database/tool used]
-- Dashboard: [Add dashboard tool]
-- Dataset: sales_data.xlsx
 
-## Project Files
-- `data/` — Dataset used for analysis.
-- `sql/` — SQL queries used for analysis.
-- `dashboard/` — Dashboard screenshots or exported files.
-- `reports/` — Analysis findings and recommendations.
+- **MySQL Server 8.0** — database engine
+- **MySQL Workbench** — database management and SQL query execution
+- **SQL** — data aggregation, grouping, filtering, sorting, and analysis
 
-## Business Value
-The analysis helps identify profitable product categories, regional performance trends, and products that may require pricing, cost, or inventory review.
+## Analyses Performed
 
-## How to Use
-1. Download or clone this repository.
-2. Review the dataset in the `data/` folder.
-3. Run the SQL queries using the appropriate database.
-4. Open the dashboard files to explore the results.
+1. Sales and profit by product category
+2. Sales and profit by region
+3. Top 10 most profitable products
+4. Top 10 least profitable products
+5. Number of loss-making products and their combined loss
+6. Overall business performance, including sales, profit, quantity sold, and distinct orders
 
-## Author
-[Saurav Suresh Suvarna]
+The complete SQL script is available in [`sales_analysis_queries.sql`](sales_analysis_queries.sql).
+
+## Key Findings
+
+### Overall Performance
+
+| Metric | Result |
+|---|---:|
+| Overall Sales | 2,326,534.35 |
+| Overall Profit | 292,296.81 |
+| Total Quantity Sold | 38,654 |
+| Distinct Orders | 5,111 |
+| Records Analyzed | 10,194 |
+
+### Performance by Category
+
+| Category | Total Sales | Total Profit |
+|---|---:|---:|
+| Technology | 839,893.28 | 146,543.38 |
+| Furniture | 754,747.76 | 19,730.00 |
+| Office Supplies | 731,893.31 | 126,023.44 |
+
+**Insight:** Technology generated the highest sales and profit. Furniture had the second-highest sales but the lowest profit among the three categories.
+
+### Performance by Region
+
+| Region | Total Sales | Total Profit |
+|---|---:|---:|
+| West | 739,813.61 | 110,798.82 |
+| East | 691,828.17 | 94,883.26 |
+| Central | 503,170.67 | 39,865.31 |
+| South | 391,721.91 | 46,749.43 |
+
+**Insight:** The West region led in both sales and profit. Central generated more sales than South but less profit.
+
+### Product Profitability
+
+- The **Canon imageCLASS 2200 Advanced Copier** was the most profitable product, with **25,199.93** in profit.
+- The **Cubify CubeX 3D Printer Double Head Print** had the largest loss among the products in the bottom 10, at **-8,879.97**.
+- **300 products** had negative total profit, with a combined loss of **77,599.68**.
+
+## Business Recommendations
+
+- Review pricing, discounting, and costs for products with negative total profit.
+- Investigate Furniture profitability despite its relatively high sales.
+- Study the sales and operational practices contributing to the West region's strong performance.
+- Use product-level profitability, not sales alone, when evaluating product performance.
+
+## Repository Structure
+
+```text
+Sales-Analytics-Dashboard/
+├── README.md
+└── sales_analysis_queries.sql
+```
+
+## Notes
+
+- Monetary values are shown to two decimal places in the query results.
+- `Total_Orders` counts distinct order IDs; the 10,194 dataset records represent individual product/order lines, not 10,194 distinct orders.
+- Findings reflect the imported dataset and the SQL query results recorded for this project.
