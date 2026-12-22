@@ -1,0 +1,112 @@
+(function () {
+  var script = document.currentScript;
+  if (!script) return;
+
+  var artifactId = script.getAttribute('data-artifact-id');
+  var endpoint = script.getAttribute('data-endpoint');
+  if (!artifactId || !endpoint) return;
+
+  var legacyVisitorKey = 'julius-public-artifact-visitor-id';
+  var deviceKey = 'julius-public-artifact-device-id';
+  var sessionKey = 'julius-public-artifact-session-id';
+  var lastTrackedHref = null;
+
+  function uuid() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (char) {
+      var random = (Math.random() * 16) | 0;
+      var value = char === 'x' ? random : (random & 0x3) | 0x8;
+      return value.toString(16);
+    });
+  }
+
+  function storageGet(storage, key) {
+    try {
+      return storage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function storageSet(storage, key, value) {
+    try {
+      storage.setItem(key, value);
+    } catch (_) {}
+  }
+
+  function getDeviceId() {
+    var existing = storageGet(window.localStorage, deviceKey) || storageGet(window.localStorage, legacyVisitorKey);
+    if (existing) return existing;
+    var next = uuid();
+    storageSet(window.localStorage, deviceKey, next);
+    storageSet(window.localStorage, legacyVisitorKey, next);
+    return next;
+  }
+
+  function getSessionId() {
+    var existing = storageGet(window.sessionStorage, sessionKey);
+    if (existing) return existing;
+    var next = uuid();
+    storageSet(window.sessionStorage, sessionKey, next);
+    return next;
+  }
+
+  function payload(eventType) {
+    return {
+      artifact_id: artifactId,
+      event_type: eventType,
+      device_id: getDeviceId(),
+      session_id: getSessionId(),
+      pathname: window.location.pathname,
+      href: window.location.href,
+      referrer: document.referrer || null,
+      locale:
+        (window.navigator.languages && window.navigator.languages[0]) ||
+        window.navigator.language ||
+        null
+    };
+  }
+
+  function send(eventType) {
+    var body = JSON.stringify(payload(eventType));
+    if (window.navigator && typeof window.navigator.sendBeacon === 'function') {
+      if (window.navigator.sendBeacon(endpoint, body)) return;
+    }
+    try {
+      window.fetch(endpoint, {
+        method: 'POST',
+        body: body,
+        keepalive: true,
+        credentials: 'omit',
+        mode: 'cors'
+      });
+    } catch (_) {}
+  }
+
+  function trackPageView() {
+    if (window.location.href === lastTrackedHref) return;
+    lastTrackedHref = window.location.href;
+    send('page_view');
+  }
+
+  window.addEventListener('hashchange', trackPageView);
+  window.addEventListener('popstate', trackPageView);
+
+  var originalPushState = window.history && window.history.pushState;
+  if (originalPushState) {
+    window.history.pushState = function () {
+      originalPushState.apply(window.history, arguments);
+      trackPageView();
+    };
+  }
+
+  if (document.visibilityState === 'prerender') {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') trackPageView();
+    });
+  } else {
+    trackPageView();
+  }
+})();
