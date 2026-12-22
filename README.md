@@ -83,8 +83,8 @@ The complete SQL script is available in [`sales_analysis_queries.sql`](sales_ana
 sales-analytics-dashboard/
 │
 ├── Dashboard_Screenshots/
-│   └── Sales Analytics Dashboard.jpg
-│
+│   ├── Sales Analytics Dashboard.jpg
+│   └── Sales_Analytics_Dashboard_power_bi.jpg
 ├── MySQL test import file/
 │   └── test_import.csv
 │
@@ -116,7 +116,9 @@ The following dashboard was created using Julius AI to explore the dataset and g
 
 ### Power BI Dashboard
 
-The Power BI dashboard was independently developed using the same sales dataset, with interactive KPI cards, charts, and slicers.
+The following dashboard was created using Power BI, providing similar results and generate an interactive sales analytics report.
+
+![Sales Analytics Dashboard - Julius AI](Dashboard_Screenshots/Sales_Analytics_Dashboard_power_bi.jpg)
 
 **Folder and file purposes**
 
